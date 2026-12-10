@@ -42,10 +42,10 @@ public class TextureRecolorOptions
 
 public enum TextureRecolorType
 {
-    Greyscale = 0,
-    Palette = 1,
-    Hue = 2,
-    Material = 3,
+    Greyscale = 0, // Converts the specified texture to a grayscale color and then applies the new color as a "filter" on top of it.
+    Palette = 1, // Allows the user to specify a pallette of a single color and replaces that specific color with the new color.
+    Hue = 2, // Similar to Palette color but allows for a "tolerance" where the specified color and related colors within a certain range can be replaced.
+    Material = 3, // Modifies the colors stored in the MAT3 section of a .bmd file
 }
 
 public static class CosmeticFunctions
