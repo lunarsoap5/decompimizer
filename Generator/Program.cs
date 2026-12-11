@@ -523,6 +523,31 @@ try
     data[0x4] = 0x39;
     data[0x5] = 0x39;
 
+    
+
+
+    // Modify Banner Information
+    byte[] bannerData = File.ReadAllBytes(@"extractedISO/root/opening.bnr");
+
+    var bnr = new BnrFile(bannerData);
+
+    var metadata = bnr.GetMetadata();
+
+    bnr.SetMetadata(metadata with
+    {
+        ShortName = "TP Randomizer",
+        LongName = "Twilight Princess Randomizer",
+        ShortMaker = "ZSRTP",
+        LongMaker = "ZSRTP"
+    });
+
+    // Replace banner image
+    bnr.ImportBmp(@"mod_assets/game_banner.bmp");
+
+    File.WriteAllBytes(@"extractedISO/root/opening.bnr", bnr.ToArray());
+    Console.WriteLine("Updated Banner Information");
+
+
     // Write the modified bytes back to the file
     File.WriteAllBytes(rawFilePath, data);
     Console.WriteLine("Converted Game code to: GZ2*99");
