@@ -58,8 +58,7 @@ internal class LibStage
 
     static string ReadAscii(byte[] d, int o, int len)
     {
-        var s = Encoding.ASCII.GetString(d, o, len);
-        return s.TrimEnd('\0');
+        return StrictAscii.GetString(d, o, len).TrimEnd('\0');
     }
 
     static void WriteU8(List<byte> buf, byte v) => buf.Add(v);
@@ -96,7 +95,8 @@ internal class LibStage
     static void WriteAscii(List<byte> buf, string s, int len)
     {
         byte[] b = new byte[len];
-        var encoded = Encoding.ASCII.GetBytes(s);
+        byte[] encoded = StrictAscii.GetBytes(s);
+
         Array.Copy(encoded, b, Math.Min(encoded.Length, len));
         buf.AddRange(b);
     }
@@ -1833,4 +1833,10 @@ internal class LibStage
         byte[] output = Package(chunkTable, roomStage, roomFile);
         File.WriteAllBytes(dzxFile, output);
     }
+
+    private static readonly Encoding StrictAscii = Encoding.GetEncoding(
+    Encoding.ASCII.CodePage,
+    EncoderFallback.ExceptionFallback,
+    DecoderFallback.ExceptionFallback
+);
 }
